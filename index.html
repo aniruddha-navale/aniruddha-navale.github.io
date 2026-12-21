@@ -196,20 +196,22 @@ const T0=2021.5,T1=2027,TX=v=>(v-T0)/(T1-T0)*100,tr=$('track'),calm=matchMedia('
 tr.innerHTML=JOBS.map((j,i)=>`<button data-i="${i}" aria-label="${j.o}" style="left:${TX(j.a)}%;width:calc(${TX(j.b)-TX(j.a)}% - 3px)"><span>${j.s}</span></button>`).join('')+'<i class="now" title="Today"></i><span id="sat" aria-hidden="true"><svg viewBox="0 0 44 26" width="44" height="26"><rect x="1" y="8" width="13" height="10" fill="#83cdf1" stroke="#fff" stroke-width="1.5"/><rect x="30" y="8" width="13" height="10" fill="#83cdf1" stroke="#fff" stroke-width="1.5"/><rect x="14" y="12" width="16" height="2" fill="#fff"/><rect x="16" y="3" width="12" height="20" rx="2" fill="#fff"/><circle cx="22" cy="13" r="3.5" fill="#c8202b"/></svg></span>';
 $('chips').innerHTML=JOBS.map((j,i)=>`<button data-i="${i}">${j.s}</button>`).join('');
 $('ticks').innerHTML='<span style="left:0">2021</span>'+[2022,2023,2024,2025,2026].map(y=>`<span style="left:${TX(y)}%"${y===2022?' class="wide"':''}>${y}</span>`).join('')+'<span style="left:100%">Today</span>';
-let cur=-1,anim=0,drag=false;
+let cur=-1,anim=0,drag=false,auto=!calm,wait=0,seen=false;
 const at=v=>{let k=0;JOBS.forEach((j,i)=>{if(j.a<=v)k=i});return k};
 const mark=v=>{$('sat').style.left=TX(Math.max(T0,Math.min(T1,v)))+'%'};
 const show=i=>{if(i===cur)return;cur=i;document.querySelectorAll('#track button,#chips button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));const j=JOBS[i],d=$('det');$('role').textContent=j.r;$('org').textContent=j.o;$('yr').textContent=j.y;$('xtra').textContent=j.x||'';d.style.animation='none';d.offsetHeight;d.style.animation=''};
 const sel=i=>{mark((JOBS[i].a+Math.min(JOBS[i].b,T1))/2);show(i)};
-const stop=()=>{cancelAnimationFrame(anim);anim=0;$('play').textContent='Play my journey';$('play').setAttribute('aria-pressed','false')};
+const stop=()=>{cancelAnimationFrame(anim);clearTimeout(wait);anim=0;$('play').textContent='Play my journey';$('play').setAttribute('aria-pressed','false')};
 const vAt=e=>{const r=tr.getBoundingClientRect();return T0+(e.clientX-r.left)/r.width*(T1-T0)};
-tr.onpointerdown=e=>{stop();drag=true;tr.setPointerCapture(e.pointerId);const v=vAt(e);mark(v);show(at(v))};
+tr.onpointerdown=e=>{auto=false;stop();drag=true;tr.setPointerCapture(e.pointerId);const v=vAt(e);mark(v);show(at(v))};
 tr.onpointermove=e=>{if(drag){const v=vAt(e);mark(v);show(at(v))}else if(e.pointerType==='mouse'&&!anim){const b=e.target.closest('button');if(b&&+b.dataset.i!==cur)sel(+b.dataset.i)}};
 tr.onpointerup=tr.onpointercancel=()=>{drag=false};
-tr.onclick=e=>{const b=e.target.closest('button');if(b&&e.detail===0){stop();sel(+b.dataset.i)}};
-$('chips').onclick=e=>{const b=e.target.closest('button');if(b){stop();sel(+b.dataset.i)}};
-tr.onkeydown=e=>{const k={ArrowLeft:-1,ArrowRight:1}[e.key];if(!k)return;stop();const i=Math.max(0,Math.min(3,cur+k));sel(i);tr.children[i].focus();e.preventDefault()};
-$('play').onclick=()=>{if(anim){stop();return}$('play').textContent='Stop';$('play').setAttribute('aria-pressed','true');const t0=performance.now(),D=calm?1:7000;const step=t=>{const k=Math.min(1,(t-t0)/D),v=T0+k*(T1-T0-.03);mark(v);show(at(v));if(k<1)anim=requestAnimationFrame(step);else stop()};anim=requestAnimationFrame(step)};
+tr.onclick=e=>{const b=e.target.closest('button');if(b&&e.detail===0){auto=false;stop();sel(+b.dataset.i)}};
+$('chips').onclick=e=>{const b=e.target.closest('button');if(b){auto=false;stop();sel(+b.dataset.i)}};
+tr.onkeydown=e=>{const k={ArrowLeft:-1,ArrowRight:1}[e.key];if(!k)return;auto=false;stop();const i=Math.max(0,Math.min(3,cur+k));sel(i);tr.children[i].focus();e.preventDefault()};
+const play=()=>{clearTimeout(wait);cancelAnimationFrame(anim);$('play').textContent='Stop';$('play').setAttribute('aria-pressed','true');const t0=performance.now(),D=7000;const step=t=>{const k=Math.min(1,(t-t0)/D),v=T0+k*(T1-T0-.03);mark(v);show(at(v));if(k<1)anim=requestAnimationFrame(step);else{stop();if(auto&&seen){$('play').textContent='Stop';$('play').setAttribute('aria-pressed','true');wait=setTimeout(play,3500)}}};anim=requestAnimationFrame(step)};
+$('play').onclick=()=>{if(anim||wait&&auto){auto=false;stop();return}if(calm){sel(3);return}auto=true;play()};
+const tio=new IntersectionObserver(([e])=>{seen=e.isIntersecting;if(seen&&auto&&!anim)play();else if(!seen)stop()},{threshold:.4});tio.observe($('tl'));
 const F={
 'Cloud and platform':{say:'Platform engineer who builds and runs cloud systems.',stats:[['5','years of experience in total']],jobs:[3,2,1,0],projs:[['p-api','Satellite pass service'],['p-pass','Pass predictor']]},
 Space:{say:'I bring platform engineering to space: satellite broadcast at SES, satellite signal research at SnT, and a CubeSat I helped build.',stats:[['2','research papers under review'],['1 s','pass time accuracy of my orbit tool'],['1U','CubeSat that turns itself']],jobs:[3,2],projs:[['p-gizmo','Gizmo CubeSat'],['p-link','Link budget'],['p-pass','Pass predictor']],note:'Also studying for a Master in Space Technologies and Business at the University of Luxembourg.'},
@@ -219,7 +221,7 @@ $('picks').innerHTML=Object.keys(F).map(k=>`<button data-k="${k}">${k}</button>`
 const pick=k=>{const f=F[k];document.querySelectorAll('#picks button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
 $('match').innerHTML=`<div><p class="say">${f.say}</p><div class="stats">${f.stats.map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')}</div></div><div><h3>See it in my projects</h3><div class="projs">${f.projs.map(([i,n])=>`<a href="#${i}">${n}</a>`).join('')}</div></div>`;
 document.querySelectorAll('#track button').forEach(b=>{const on=f.jobs.includes(+b.dataset.i);b.classList.toggle('on',on);b.classList.toggle('off',!on)});$('tlnote').textContent=f.note||'';stop();cur=-1;sel(f.jobs[0])};
-$('picks').onclick=e=>{const b=e.target.closest('button');b&&pick(b.dataset.k)};pick('Cloud and platform');
+$('picks').onclick=e=>{auto=false;const b=e.target.closest('button');b&&pick(b.dataset.k)};pick('Cloud and platform');
 $('skillrows').innerHTML=[['Cloud','AWS, Azure, Docker, Kubernetes, Terraform, Ansible, Linux'],['Delivery','GitHub Actions, GitLab CI/CD, Azure DevOps, automated testing'],['Monitoring','Prometheus, Grafana, ELK Stack, OpenTelemetry, Splunk'],['Programming','Python, Bash, C++, JavaScript, SQL, MATLAB and Simulink'],['Space','Orbit prediction, link budgets, attitude control, satellite communications'],['Software','REST APIs, FastAPI, Node.js, PostgreSQL'],['Security','Identity and access management, network security, detection rules']].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
 // Bars: [label, value, text, win]
 const bars=(id,rows,max)=>{const h=$(id);if(h.children.length!==rows.length)h.innerHTML=rows.map(()=>'<div><span></span><b><i></i></b><span></span></div>').join('');rows.forEach(([l,v,t,w],n)=>{const d=h.children[n];d.className=w?'win':'';d.children[0].textContent=l;d.children[2].textContent=t;d.querySelector('i').style.width=v/max*100+'%'})};
