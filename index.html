@@ -54,7 +54,7 @@ nav a{padding:10px 0;font-weight:600;text-decoration:none}nav a:hover{text-decor
 <div class="top">
 <div>
 <h1>Anirudha Navale</h1>
-<p class="lead">Platform Engineer in Luxembourg, moving into space systems. Now an intern at SES and studying for a master's in space technologies.</p>
+<p class="lead">Platform Engineer in Luxembourg, moving into space systems. Now at SES and studying for a master's in space technologies.</p>
 <div class="row"><a class="btn fill" href="#projects">Try the projects</a><a class="btn" href="https://github.com/aniruddha-navale">GitHub</a></div>
 </div>
 <div class="sat">
@@ -191,7 +191,7 @@ textarea{width:100%;font:16px/1.5 ui-monospace,Consolas,monospace;padding:12px;b
 {
 const $=i=>document.getElementById(i),G='https://github.com/aniruddha-navale/';
 // Fields
-const JOBS=[{s:'LTIMindtree',o:'LTIMindtree',r:'Engineer',y:'2021 to 2024',a:2021.5,b:2025},{s:'Sumago',o:'Sumago Infotech',r:'Freelance Engineer',y:'2025',a:2025.08,b:2025.67},{s:'SnT',o:'SnT, University of Luxembourg',r:'Research Intern',y:'2026',a:2026.08,b:2026.5},{s:'SES',o:'SES, Luxembourg',r:'Solutions Engineering Intern',y:'2026 to today',a:2026.5,b:2027,x:'A leading satellite operator, based in Luxembourg.'}];
+const JOBS=[{s:'LTIMindtree',o:'LTIMindtree',r:'Engineer',y:'2021 to 2024',a:2021.5,b:2025},{s:'Sumago',o:'Sumago Infotech',r:'Freelance Engineer',y:'2025',a:2025.08,b:2025.67},{s:'SnT',o:'SnT, University of Luxembourg',r:'Satellite research',y:'2026',a:2026.08,b:2026.5},{s:'SES',o:'SES, Luxembourg',r:'Solutions Engineering',y:'2026 to today',a:2026.5,b:2027,x:'A leading satellite operator, based in Luxembourg.'}];
 const T0=2021.5,T1=2027,TX=v=>(v-T0)/(T1-T0)*100,tr=$('track'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 tr.innerHTML=JOBS.map((j,i)=>`<button data-i="${i}" aria-label="${j.o}" style="left:${TX(j.a)}%;width:calc(${TX(j.b)-TX(j.a)}% - 3px)"><span>${j.s}</span></button>`).join('')+'<i class="now" title="Today"></i><span id="sat" aria-hidden="true"><svg viewBox="0 0 44 26" width="44" height="26"><rect x="1" y="8" width="13" height="10" fill="#83cdf1" stroke="#fff" stroke-width="1.5"/><rect x="30" y="8" width="13" height="10" fill="#83cdf1" stroke="#fff" stroke-width="1.5"/><rect x="14" y="12" width="16" height="2" fill="#fff"/><rect x="16" y="3" width="12" height="20" rx="2" fill="#fff"/><circle cx="22" cy="13" r="3.5" fill="#c8202b"/></svg></span>';
 $('chips').innerHTML=JOBS.map((j,i)=>`<button data-i="${i}">${j.s}</button>`).join('');
