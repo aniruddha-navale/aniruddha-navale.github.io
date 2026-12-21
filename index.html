@@ -75,7 +75,17 @@ nav a{padding:10px 0;font-weight:600;text-decoration:none}nav a:hover{text-decor
 #match .say{font-size:clamp(22px,2.4vw,30px);line-height:1.3;font-weight:600;text-wrap:pretty}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:28px 0;border-top:1px solid #ffffff4d;padding-top:20px}.stats div{display:grid;align-content:start}.stats b{font:750 clamp(30px,4vw,48px)/1 Archivo,Arial;font-stretch:115%}.stats span{font-size:14px;opacity:.85;margin-top:6px}
 .tools{font-size:16px;opacity:.9}.tools strong{display:block;opacity:1}
-#match h3{font-size:17px;margin:0 0 12px}.ev{background:#ffffff17;border:1px solid #ffffff2e;border-radius:8px;padding:14px 16px;display:grid;gap:2px;margin-bottom:10px}.ev b{font-size:16px}.ev span{font-size:16px;line-height:1.45;opacity:.92}
+#match h3{font-size:17px;margin:0 0 12px}
+#tl{margin-top:40px;border-top:1px solid #ffffff4d;padding-top:24px}.tlhead{display:flex;justify-content:space-between;align-items:baseline;gap:4px 16px;flex-wrap:wrap}.tlhead h3{font-size:21px}.tlhead span{opacity:.8;font-size:15px}
+.track{position:relative;height:68px;margin-top:18px;background:#ffffff12;border-radius:8px}
+#fields .track button{position:absolute;top:10px;bottom:10px;min-height:0;padding:0 10px;border:2px solid #ffffff99;border-radius:6px;background:#ffffff1f;color:#fff;font-size:15px;justify-content:center;white-space:nowrap;overflow:hidden;transition:background .25s,color .25s,transform .25s,opacity .25s}
+#fields .track button.on{background:#fff;color:#0b3558;border-color:#fff}#fields .track button.off{opacity:.35}
+#fields .track button[aria-pressed=true]{background:var(--red);color:#fff;border-color:#fff;transform:translateY(-5px);opacity:1}
+.now{position:absolute;left:100%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--red);border:2px solid #fff;animation:beat 2s infinite}@keyframes beat{0%{box-shadow:0 0 0 0 #ff5a64cc}70%,100%{box-shadow:0 0 0 12px #ff5a6400}}
+.ticks{position:relative;height:28px;margin-top:6px;font-size:14px;opacity:.85}.ticks span{position:absolute;transform:translateX(-50%)}.ticks span:first-child{transform:none}.ticks span:last-child{transform:translateX(-100%)}
+.det{margin-top:14px;animation:rise .35s ease-out}.det .role{font:700 clamp(24px,3vw,34px)/1.15 Archivo,Arial;font-stretch:110%}.det p+p{font-size:18px;margin-top:6px}.det .yr{opacity:.8;margin-left:12px}@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+#tlnote{margin-top:14px;font-size:16px;opacity:.9}.chips{display:none}
+@media(max-width:600px){.ticks .wide{display:none}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}#fields .track button span{display:none}#fields .track button{padding:0}.track{height:56px}}
 .projs{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.projs a{border:2px solid #fff;border-radius:6px;padding:10px 16px;min-height:44px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center}.projs a:hover{background:#fff;color:#0b3558}
 @media(max-width:760px){#match{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -83,6 +93,9 @@ nav a{padding:10px 0;font-weight:600;text-decoration:none}nav a:hover{text-decor
 <h2>What are you hiring for?</h2>
 <div class="row" id="picks"></div>
 <div id="match" aria-live="polite"></div>
+<div id="tl"><div class="tlhead"><h3>Where I did it</h3><span>Tap a job to see it</span></div>
+<div class="chips" id="chips"></div><div class="track" id="track"></div><div class="ticks" id="ticks"></div>
+<div class="det" id="det" aria-live="polite"><p class="role" id="role"></p><p><b id="org"></b><span class="yr" id="yr"></span></p></div><p id="tlnote"></p></div>
 </section>
 
 
@@ -176,26 +189,24 @@ textarea{width:100%;font:16px/1.5 ui-monospace,Consolas,monospace;padding:12px;b
 {
 const $=i=>document.getElementById(i),G='https://github.com/aniruddha-navale/';
 // Fields
+const JOBS=[['LTIMindtree','LTIMindtree','Engineer','2021 to 2024',2021.5,2025],['Sumago','Sumago Infotech','Freelance Engineer','2025',2025.08,2025.67],['SnT','SnT, University of Luxembourg','Research Intern','2026',2026.08,2026.5],['SES','SES','Solutions Engineering Intern','2026 to today',2026.5,2027]];
+const TX=v=>(v-2021.5)/5.5*100;
+$('track').innerHTML=JOBS.map((j,i)=>`<button data-i="${i}" aria-label="${j[1]}" style="left:${TX(j[4])}%;width:calc(${TX(j[5])-TX(j[4])}% - 3px)"><span>${j[0]}</span></button>`).join('')+'<i class="now" title="Today"></i>';
+$('chips').innerHTML=JOBS.map((j,i)=>`<button data-i="${i}">${j[0]}</button>`).join('');
+$('ticks').innerHTML='<span style="left:0">2021</span>'+[2022,2023,2024,2025,2026].map(y=>`<span style="left:${TX(y)}%"${y===2022?' class="wide"':''}>${y}</span>`).join('')+'<span style="left:100%">Today</span>';
+const sel=i=>{document.querySelectorAll('#track button,#chips button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));const j=JOBS[i],d=$('det');$('role').textContent=j[2];$('org').textContent=j[1];$('yr').textContent=j[3];d.style.animation='none';d.offsetHeight;d.style.animation=''};
+for(const id of['track','chips'])$(id).onclick=e=>{const b=e.target.closest('button');b&&sel(+b.dataset.i)};
+$('track').addEventListener('pointerover',e=>{const b=e.target.closest('button');if(b&&e.pointerType==='mouse'&&b.getAttribute('aria-pressed')!=='true')sel(+b.dataset.i)});
+$('track').onkeydown=e=>{const k={ArrowLeft:-1,ArrowRight:1}[e.key];if(!k)return;const i=Math.max(0,Math.min(3,+(document.activeElement.dataset.i??3)+k));sel(i);$('track').children[i].focus();e.preventDefault()};
 const F={
-'Cloud and platform':{say:'Platform engineer who builds and runs cloud systems.',
-stats:[['5','years of experience in total']],
-jobs:[['SES','Works with Azure, Azure DevOps and access control on a live broadcast service.'],['SnT, University of Luxembourg','Research internship on machine learning for satellite signals.'],['Sumago Infotech','Connected water dispensing machines in public places to AWS IoT Core.'],['LTIMindtree','Built and ran systems for large telecom and media companies, with automated delivery and monitoring.']],
-projs:[['p-api','Satellite pass service'],['p-pass','Pass predictor']],tools:'AWS, Azure, Kubernetes, Docker, Terraform, CI/CD, Prometheus, Grafana'},
-Space:{say:'I bring platform engineering to space: satellite broadcast at SES, satellite signal research at SnT, and a CubeSat I helped build.',
-stats:[['2','research papers under review'],['1 s','pass time accuracy of my orbit tool'],['1U','CubeSat that turns itself']],
-jobs:[['SES','Set up video transport over IP together with satellite modulators and radio equipment.'],['SnT, University of Luxembourg','Used machine learning for satellite signal processing and for working out which way a satellite points.'],['University of Luxembourg','Master in Space Technologies and Business.']],
-projs:[['p-gizmo','Gizmo CubeSat'],['p-link','Link budget'],['p-pass','Pass predictor']],tools:'Python, MATLAB and Simulink, orbit prediction, link budgets, attitude control'},
-Software:{say:'I write tested code in Python, C++ and JavaScript, from a live phone app to a web service.',
-stats:[['5','years of experience in total'],['9','projects tested on every change'],['180','automated tests in one project']],
-jobs:[['LTIMindtree','Integrated backend systems for large telecom and media companies.'],['Sumago Infotech','Connected devices in the field to a cloud backend.']],
-projs:[['p-api','Satellite pass service'],['p-speak','SpeakApp'],['p-security','Card leak detector']],tools:'Python, C++, JavaScript, REST APIs, FastAPI, Node.js, PostgreSQL'},
-Security:{say:'I care about how systems are protected, from who can log in to what ends up in the logs.',
-stats:[['180','tests in my card leak detector'],['1','alert for each leak, not each log line'],['0','full card numbers shown in an alert']],
-jobs:[['SES','Access control with Entra ID, network security and certificates on a live broadcast path.'],['LTIMindtree','Used CyberArk for privileged access, and Rapid7 and Aqua for vulnerability scanning.']],
-projs:[['p-security','Try the card leak detector']],tools:'Entra ID, CyberArk, Rapid7, Aqua, Splunk, detection rules'}};
+'Cloud and platform':{say:'Platform engineer who builds and runs cloud systems.',stats:[['5','years of experience in total']],jobs:[3,2,1,0],projs:[['p-api','Satellite pass service'],['p-pass','Pass predictor']]},
+Space:{say:'I bring platform engineering to space: satellite broadcast at SES, satellite signal research at SnT, and a CubeSat I helped build.',stats:[['2','research papers under review'],['1 s','pass time accuracy of my orbit tool'],['1U','CubeSat that turns itself']],jobs:[3,2],projs:[['p-gizmo','Gizmo CubeSat'],['p-link','Link budget'],['p-pass','Pass predictor']],note:'Also studying for a Master in Space Technologies and Business at the University of Luxembourg.'},
+Software:{say:'I write tested code in Python, C++ and JavaScript, from a live phone app to a web service.',stats:[['5','years of experience in total'],['9','projects tested on every change'],['180','automated tests in one project']],jobs:[1,0],projs:[['p-api','Satellite pass service'],['p-speak','SpeakApp'],['p-security','Card leak detector']]},
+Security:{say:'I care about how systems are protected, from who can log in to what ends up in the logs.',stats:[['180','tests in my card leak detector'],['1','alert for each leak, not each log line'],['0','full card numbers shown in an alert']],jobs:[3,0],projs:[['p-security','Try the card leak detector']]}};
 $('picks').innerHTML=Object.keys(F).map(k=>`<button data-k="${k}">${k}</button>`).join('');
 const pick=k=>{const f=F[k];document.querySelectorAll('#picks button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
-$('match').innerHTML=`<div><p class="say">${f.say}</p><div class="stats">${f.stats.map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')}</div></div><div><h3>Where I did it</h3>${f.jobs.map(([p,s])=>`<div class="ev"><b>${p}</b><span>${s}</span></div>`).join('')}<div class="projs">${f.projs.map(([i,n])=>`<a href="#${i}">${n}</a>`).join('')}</div></div>`};
+$('match').innerHTML=`<div><p class="say">${f.say}</p><div class="stats">${f.stats.map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')}</div></div><div><h3>See it in my projects</h3><div class="projs">${f.projs.map(([i,n])=>`<a href="#${i}">${n}</a>`).join('')}</div></div>`;
+document.querySelectorAll('#track button').forEach(b=>{const on=f.jobs.includes(+b.dataset.i);b.classList.toggle('on',on);b.classList.toggle('off',!on)});$('tlnote').textContent=f.note||'';sel(f.jobs[0])};
 $('picks').onclick=e=>{const b=e.target.closest('button');b&&pick(b.dataset.k)};pick('Cloud and platform');
 $('skillrows').innerHTML=[['Cloud','AWS, Azure, Docker, Kubernetes, Terraform, Ansible, Linux'],['Delivery','GitHub Actions, GitLab CI/CD, Azure DevOps, automated testing'],['Monitoring','Prometheus, Grafana, ELK Stack, OpenTelemetry, Splunk'],['Programming','Python, Bash, C++, JavaScript, SQL, MATLAB and Simulink'],['Space','Orbit prediction, link budgets, attitude control, satellite communications'],['Software','REST APIs, FastAPI, Node.js, PostgreSQL'],['Security','Identity and access management, network security, detection rules']].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
 // Bars: [label, value, text, win]
