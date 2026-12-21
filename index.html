@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anirudha Navale</title>
+<meta name="description" content="Engineer in Luxembourg working across space, software, data, security and cloud. Steer my CubeSat and try my projects.">
+<link rel="canonical" href="https://aniruddha-navale.github.io/">
+<meta property="og:title" content="Anirudha Navale"><meta property="og:description" content="Engineer in Luxembourg working across space, software, data, security and cloud. Steer my CubeSat and try my projects."><meta property="og:type" content="website"><meta property="og:url" content="https://aniruddha-navale.github.io/"><meta property="og:image" content="https://aniruddha-navale.github.io/img/preview.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2383cdf1'/%3E%3Crect x='7' y='7' width='18' height='18' fill='%23fff'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23c8202b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1820);--ink:light-dark(#0a1d2b,#eaf4fa);--soft:light-dark(#43586a,#a9bfcd);--line:light-dark(#c9d8e2,#2a3f4e);--sky:light-dark(#83cdf1,#0d3a56);--sea:light-dark(#0b4a7e,#072a47);--red:#c8202b;--hot:light-dark(#c8202b,#ff7a80);--tile:light-dark(#d9effa,#123247)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(44px,6vw,84px);padding-inline:max(5vw,16px,calc((100vw - 1240px)/2))}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}h1,h2{font-weight:750;font-stretch:118%;line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,46px);margin-bottom:.45em}h3{font-size:21px;line-height:1.2;font-weight:700}
+a{color:inherit;text-underline-offset:3px}img{max-width:100%;height:auto;display:block}
+button,.btn{font:600 16px/1.2 Archivo,"Segoe UI",Arial,sans-serif;min-height:44px;padding:11px 18px;border:2px solid currentColor;border-radius:6px;background:none;color:inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn.fill,button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:8px}.soft{color:var(--soft)}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--red);cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;background:var(--sky);padding-bottom:0;padding-top:18px;overflow:clip}
+nav{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;position:relative;z-index:2}
+nav a{padding:10px 0;font-weight:600;text-decoration:none}nav a:hover{text-decoration:underline}nav a:first-child{margin-right:auto;font-weight:750;font-stretch:112%}
+.top>div:first-child{align-self:start;padding-top:clamp(0px,7vw,96px)}.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:center;position:relative;z-index:1}
+.hero h1{font-size:clamp(40px,5.6vw,72px)}.hero .lead{font-size:20px;line-height:1.45;margin:18px 0 26px;max-width:34ch}
+.earth{position:absolute;inset:auto 0 -1px;width:100%;height:36%;display:block}
+.sat{position:relative}#stage{height:clamp(330px,47vw,560px);touch-action:pan-y;cursor:grab;position:relative}#stage:active{cursor:grabbing}
+#stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
+#wait{position:absolute;inset:45% 0 auto;text-align:center;font-weight:600}
+.pad{background:var(--bg);color:var(--ink);border-radius:8px;padding:16px 18px;margin-bottom:clamp(28px,4vw,56px);display:grid;gap:6px 24px;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.pad label{font-weight:600}.pad p{grid-column:1/-1;font-size:15px}
+.dial{display:flex;gap:22px;text-align:right}.dial dt{font-size:14px;color:var(--soft)}.dial dd{font:700 25px/1.1 Archivo,Arial;font-variant-numeric:tabular-nums;min-width:3.2ch}
+@media(max-width:860px){.top>div:first-child{padding-top:0}.top{grid-template-columns:minmax(0,1fr);gap:0;padding-top:20px}.hero .lead{margin:14px 0 18px}#stage{height:360px}}
+@media(max-width:480px){.pad{grid-template-columns:minmax(0,1fr)}.dial{text-align:left}nav{gap:0 16px}nav a:first-child{width:100%}}
+</style>
+<header class="band hero" id="top">
+<svg class="earth" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f8fc6"/><stop offset="1" style="stop-color:var(--sea)"/></linearGradient></defs>
+<path d="M0 190Q600-40 1200 190V400H0Z" style="fill:light-dark(#ffffff40,#2f8fc633)"/><path d="M0 214Q600-8 1200 214V400H0Z" style="fill:light-dark(#ffffff73,#2f8fc666)"/><path d="M0 234Q600 18 1200 234V400H0Z" fill="url(#g)"/>
+<g fill="none" stroke="#fff" stroke-linecap="round" opacity=".3"><path stroke-width="9" d="M60 250Q200 200 330 186M250 214Q400 170 520 172"/><path stroke-width="14" d="M690 168Q850 176 960 210M840 214Q990 232 1110 266"/><path stroke-width="8" d="M120 300Q290 246 470 238M720 236Q860 240 1010 282"/></g></svg>
+<nav aria-label="Main"><a href="#top">Anirudha Navale</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+<div class="top">
+<div>
+<h1>Anirudha Navale</h1>
+<p class="lead">Engineer in Luxembourg, working across space, software, data, security and cloud. Now at SES and studying for a master's in space technologies.</p>
+<div class="row"><a class="btn fill" href="#projects">Try the projects</a><a class="btn" href="https://github.com/aniruddha-navale">GitHub</a></div>
+</div>
+<div class="sat">
+<div id="stage" role="img" aria-label="3D model of Gizmo, a small cube-shaped satellite. It turns to the heading set below."><p id="wait">Loading the satellite</p></div>
+<div class="pad">
+<div><label for="heading">Point Gizmo at a heading</label><input type="range" id="heading" min="0" max="359" value="60"></div>
+<dl class="dial"><div><dt>Heading</dt><dd id="hdg">0°</dd></div><div><dt>Target</dt><dd id="tgt">60°</dd></div></dl>
+<div class="row"><button id="open" aria-pressed="false">Open it up</button><button id="push">Give it a push</button></div>
+<p class="soft">A CubeSat I built with a teammate, drawn from its real 3D print files. The red wheel spins one way, so the body turns the other. You can also drag it. The motion and the electronics are simplified.</p>
+</div>
+</div>
+</div>
+</header>
+
+<style>
+#fields{background:var(--sea);color:#fff}#fields .row{margin:22px 0 30px}#fields button[aria-pressed=true]{background:#fff;color:#0b3558;border-color:#fff}
+#match{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:20px 56px}#match .say{font-size:clamp(21px,2.3vw,28px);line-height:1.35;font-weight:500;text-wrap:pretty}
+#match dt{font-weight:700;margin-top:14px}#match dt:first-child{margin-top:0}
+@media(max-width:760px){#match{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="fields">
+<h2>What are you hiring for?</h2>
+<div class="row" id="picks"></div>
+<div id="match" aria-live="polite"></div>
+</section>
+
+<style>
+.job{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:6px 48px;padding:26px 0;border-top:2px solid var(--line)}.job:first-of-type{border-color:var(--ink)}
+.job .when{font-weight:600}.track{grid-column:1/-1;height:12px;background:var(--tile);margin-bottom:12px;position:relative}.track i{position:absolute;inset-block:0;background:var(--ink)}.job.now .track i{background:var(--red)}
+.job ul{padding-left:1.1em}.job li+li{margin-top:6px}.span{display:flex;justify-content:space-between;font-size:15px;color:var(--soft);margin-bottom:8px}
+@media(max-width:700px){.job{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="work">
+<h2>Where I have worked</h2>
+<p class="span"><span>July 2021</span><span>Today</span></p>
+<div class="job now"><div class="track"><i style="left:90.9%;width:9.1%"></i></div><div><h3>SES</h3><p>Solutions Engineering Intern, Luxembourg</p><p class="when">July 2026 to today</p></div>
+<ul><li>Set up video transport over IP on an international path, together with satellite modulators and related radio equipment.</li><li>Work with Azure cloud, Azure DevOps, access control and network security.</li><li>Look into faults on live broadcast services.</li></ul></div>
+<div class="job"><div class="track"><i style="left:83.3%;width:7.6%"></i></div><div><h3>SnT, University of Luxembourg</h3><p>Research Intern</p><p class="when">February to June 2026</p></div>
+<ul><li>Used machine learning for satellite signal processing and for working out which way a satellite points.</li><li>Two papers are under review. An earlier paper, on stock market prediction, is published.</li></ul></div>
+<div class="job"><div class="track"><i style="left:65.2%;width:10.6%"></i></div><div><h3>Sumago Infotech</h3><p>Freelance Engineer</p><p class="when">February to August 2025</p></div>
+<ul><li>Connected water dispensing machines in public places to a backend on AWS IoT Core.</li></ul></div>
+<div class="job"><div class="track"><i style="left:0;width:63.6%"></i></div><div><h3>LTIMindtree</h3><p>Engineer</p><p class="when">July 2021 to December 2024</p></div>
+<ul><li>Built and ran systems for large telecom and media companies.</li><li>Worked with AWS, Linux, automated delivery and monitoring.</li></ul></div>
+</section>
+
+<style>
+#projects{padding-top:0}.try{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{background:var(--tile);border-radius:8px;padding:24px;display:flex;flex-direction:column;gap:14px}.card.wide{grid-column:1/-1}
+.card>a:last-child{margin-top:auto;font-weight:600;padding-top:4px}.card label{font-weight:600}
+.big{font:750 clamp(38px,5vw,56px)/1 Archivo,Arial;font-stretch:115%;font-variant-numeric:tabular-nums}
+.bars{display:grid;gap:10px}.bars div{display:grid;grid-template-columns:8.6em minmax(0,1fr) 4.6em;gap:10px;align-items:center;font-size:16px}.bars b{height:20px;background:light-dark(#fff,#0c2434);display:block}.bars i{display:block;height:100%;background:var(--ink);transition:width .4s}.bars .win i{background:var(--red)}.bars .win{font-weight:700}.bars span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.gizmo{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:26px;align-items:center}.gizmo img{border-radius:6px;width:100%}.gizmo ol{padding-left:1.2em}
+textarea{width:100%;font:16px/1.5 ui-monospace,Consolas,monospace;padding:12px;border:2px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink);resize:vertical;display:block;margin-top:8px}
+#out{font:16px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;background:var(--bg);padding:12px;border-radius:6px}
+.log{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:20px}.pics figure{border-top:2px solid var(--ink);padding-top:14px;display:grid;gap:10px;align-content:start}.pics .ph{background:#fff;border:1px solid var(--line);border-radius:6px;height:210px;display:grid;place-items:center;padding:8px}.pics img{max-height:192px}.pics a{font-weight:600}
+.also{margin-top:36px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.also div{border-top:2px solid var(--line);padding-top:14px}.also h3{margin-bottom:6px}.also a{font-weight:600}
+@media(max-width:820px){.try,.gizmo,.log,.pics,.also{grid-template-columns:minmax(0,1fr)}.pics .ph{height:auto}}
+@media(max-width:480px){.card{padding:18px}.bars div{grid-template-columns:6.6em minmax(0,1fr) 4.2em;font-size:15px}}
+</style>
+<section class="band" id="projects">
+<h2>Projects you can try</h2>
+<p class="soft" style="max-width:62ch;margin-bottom:26px">The numbers come from the test results in each project. The driving projects run on simulated data.</p>
+<div class="try">
+
+<article class="card wide" id="p-gizmo"><div class="gizmo"><img src="img/gizmo-bench.jpg" width="1100" height="620" alt="Raspberry Pi, motor driver, battery and the printed motor mount wired together on a lab bench">
+<div><h3>Gizmo, a CubeSat that points itself</h3><p style="margin:10px 0">A 10 cm cube with a Raspberry Pi, a motion sensor and a spinning wheel. Send it an angle over WiFi and it turns to face that way. Built by a team of two at the University of Luxembourg.</p>
+<p><strong>What went wrong first</strong></p><ol><li>It stopped 15° short, because the motor could not beat friction. A stronger control setting fixed it.</li><li>Angles jumped around wildly, because the sensor bytes were read in the wrong order.</li><li>The motor's magnet disturbed the compass, so the sensor moved further away.</li></ol></div></div>
+<a href="https://github.com/aniruddha-navale/space-gizmo-cubesat">See the build, photos and print files</a></article>
+
+<article class="card wide" id="p-security"><h3>Catch a leaked card number</h3><p>Card numbers sometimes end up in application logs by accident. My detector finds them, checks they fit the pattern of a real card and hides the middle digits. Edit the line and see.</p>
+<div class="log"><div><label for="logline">A line from a log</label><textarea id="logline" rows="3" spellcheck="false">10:14:03 INFO payment ok card=4111 1111 1111 1111 amount=12.50</textarea></div>
+<div><strong id="verdict" role="status"></strong><p id="out" style="margin-top:8px"></p></div></div>
+<div class="row" id="lines"></div><p class="soft" style="font-size:15px">A small version of the real tool. It uses a public test number, runs only on this page and sends nothing. Please don't type a real card.</p>
+<a href="https://github.com/aniruddha-navale/security-engineer-challenge">See the full detector</a></article>
+
+<article class="card" id="p-link"><h3>Will the TV signal survive the rain?</h3><p>A satellite link to an 80 cm dish in Luxembourg. The more hours of the year it must work, the worse the weather it has to beat.</p>
+<div><label for="avail">The link must work <span id="av"></span> of the year</label><input type="range" id="avail" min="0" max="6" value="3" step="1"></div>
+<p><span class="big" id="margin"></span> spare signal</p><div class="bars" id="linkbars"></div><p id="out-h" class="soft"></p>
+<a href="https://github.com/aniruddha-navale/space-satlink-budget">See the link budget tool</a></article>
+
+<article class="card" id="p-shield"><h3>A safety check for an AI driver</h3><p>A model picks the driving action. A rule-based shield blocks it when the gap is too small.</p>
+<div class="row"><button id="shield" aria-pressed="false">Shield off</button><button id="errs" aria-pressed="false">Add 30% wrong answers</button></div>
+<p><span class="big" id="crash"></span> of drives end in a crash</p><div class="bars" id="shieldbars"></div><p class="soft">40 drives for each setting, using a scripted model in place of a real one.</p>
+<a href="https://github.com/aniruddha-navale/av-vla-driving-agent">See the driving agent</a></article>
+
+<article class="card" id="p-steer"><h3>Which controller steers best?</h3><p>Four ways to keep a car on its line, on the same track. Shorter bars are better.</p>
+<div class="row" id="speeds"><button data-v="8" aria-pressed="true">8 m/s</button><button data-v="15" aria-pressed="false">15 m/s</button></div>
+<div class="bars" id="steerbars"></div><p class="soft">Typical distance from the line, in centimetres.</p>
+<a href="https://github.com/aniruddha-navale/av-motion-planning-control">See the planner and controllers</a></article>
+
+<article class="card" id="p-fusion"><h3>Why cars need more than one sensor</h3><p>Tracking cars, cyclists and pedestrians. Choose what to compare.</p>
+<div class="row" id="metrics"><button data-v="0" aria-pressed="true">Position error</button><button data-v="1" aria-pressed="false">Missed objects</button><button data-v="2" aria-pressed="false">Mix-ups</button></div>
+<div class="bars" id="fusebars"></div><p class="soft" id="fusenote"></p>
+<a href="https://github.com/aniruddha-navale/av-sensor-fusion-tracking">See the tracker</a></article>
+</div>
+
+<div class="pics">
+<figure id="p-pass"><div class="ph"><img src="img/ground-track.png" alt="World map with the path of the space station and Luxembourg marked"></div><h3>When will the space station pass?</h3><p>Predicts when a satellite is visible from the ground, to within one second of a trusted astronomy library. It runs again every day.</p><a href="https://github.com/aniruddha-navale/space-orbit-pass-predictor">See today's passes</a></figure>
+<figure id="p-bio"><div class="ph"><img src="img/microbiome.png" alt="Scatter plot in which samples from the same habitat sit close together"></div><h3>Which microbes live where?</h3><p>A repeatable analysis of microbes from soil, water and the human body, on a public dataset. The habitats separate clearly.</p><a href="https://github.com/aniruddha-navale/bio-microbiome-diversity-workflow">See the workflow</a></figure>
+<figure id="p-plan"><div class="ph"><img src="img/car-path.png" alt="Planned path of a car curving around parked and slow cars"></div><h3>Overtaking without a crash</h3><p>The planner checks 750 possible paths in about 2 milliseconds, then picks the smoothest safe one. No collisions in the test drive.</p><a href="https://github.com/aniruddha-navale/av-motion-planning-control#planning-in-the-loop">See the test drive</a></figure>
+</div>
+<div class="also">
+<div id="p-api"><h3>Satellite pass service</h3><p>The pass predictor as a web service, packaged to run on Azure and tested on every change.</p><a href="https://github.com/aniruddha-navale/cloud-satellite-pass-api">See the service</a></div>
+<div id="p-radar"><h3>Radar that sees movement</h3><p>Finds moving objects in a single radar scan and works out the car's own speed to 0.037 m/s.</p><a href="https://github.com/aniruddha-navale/av-radar-4d-pointcloud">See the radar code</a></div>
+<div id="p-speak"><h3>SpeakApp</h3><p>A conference app. People scan a QR code and ask their question through their own phone, live.</p></div>
+</div>
+</section>
+
+<style>
+#skills{background:var(--red);color:#fff}.two{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px 64px}#skills dl{display:grid;gap:0}#skills dl div{border-top:1px solid #ffffff80;padding:14px 0;display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:4px 16px}#skills dt{font-weight:700}
+#skills h3{margin-bottom:12px}#skills ul{list-style:none;padding:0}#skills li{padding:9px 0;border-top:1px solid #ffffff80}#skills .grp+.grp{margin-top:32px}
+#skills :focus-visible{outline-color:#fff}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){#skills dl div{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="skills">
+<h2>What I work with</h2>
+<div class="two"><div>
+<dl id="skillrows"></dl></div>
+<div><div class="grp"><h3>Education</h3><ul><li><strong>Master in Space Technologies and Business</strong><br>University of Luxembourg</li><li><strong>Bachelor in Technology</strong><br>Electronics and Telecommunication, Pune</li></ul></div>
+<div class="grp"><h3>Certifications</h3><ul><li><strong>AWS</strong> DevOps Engineer Professional, Solutions Architect Professional and Associate</li><li><strong>Microsoft Azure</strong> DevOps Engineer Expert, Administrator, AI Data Scientist</li><li><strong>ServiceNow</strong> IT Service Management, CMDB and Now Platform foundations</li></ul></div>
+<div class="grp"><h3>Languages</h3><ul><li>English C1, German B2, French A2 and learning</li></ul></div></div></div>
+</section>
+
+<style>
+#contact{background:var(--sky)}#contact .row{margin:24px 0 0}#contact p{font-size:20px;max-width:48ch}footer{background:var(--sky);padding-top:0!important;padding-bottom:28px!important;font-size:15px}
+</style>
+<section class="band" id="contact"><h2>Let's talk</h2><p>I like work where hardware, software and data meet. Outside my day job I follow space-based solar power, emergency communications and algorithmic trading.</p>
+<div class="row"><a class="btn fill" href="https://www.linkedin.com/in/aniruddha-navale">Message me on LinkedIn</a><a class="btn" href="https://github.com/aniruddha-navale">See my code on GitHub</a></div></section>
+<footer class="band">Anirudha Navale, Luxembourg</footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),G='https://github.com/aniruddha-navale/';
+// Fields
+const F={
+Space:['I built a small satellite that points itself, and I work with satellite broadcast equipment at SES.',[['p-gizmo','Gizmo CubeSat'],['p-link','Satellite link budget'],['p-pass','Pass predictor']],'SES, SnT and my master\'s courses','Attitude control, link budgets, orbit prediction, MATLAB and Simulink'],
+Robotics:['I have built tracking, planning and control for self-driving cars in C++ and Python, tested in simulation.',[['p-fusion','Sensor fusion'],['p-steer','Steering controllers'],['p-shield','AI driver with a safety shield'],['p-radar','4D radar']],'SnT, plus my own projects','C++, ROS 2, Kalman filters, motion planning, MPC'],
+Data:['I turn messy measurements into results that other people can repeat and check.',[['p-bio','Microbiome analysis'],['p-radar','4D radar']],'SnT, on machine learning for satellite signals','Python, pandas, scikit-learn, SQL, Power BI, statistics'],
+Software:['I write tested code, from a real-time phone app to a web service.',[['p-api','Satellite pass service'],['p-speak','SpeakApp'],['p-pass','Pass predictor']],'LTIMindtree and Sumago Infotech','Python, C++, JavaScript, REST APIs, PostgreSQL, automated testing'],
+Security:['I built a detector for card numbers leaking into logs, with one clear alert for each leak.',[['p-security','Leaked card detector']],'SES, on access control and network security','Detection rules, Entra ID, identity and access management, Splunk'],
+Cloud:['I am certified in AWS and Azure and have worked with cloud systems since 2021.',[['p-api','Satellite pass service']],'LTIMindtree, Sumago Infotech and SES','AWS, Azure, Kubernetes, Docker, Terraform, monitoring'],
+'IT support':['I have set up devices, supported senior staff and trained junior colleagues. I am also certified in ServiceNow foundations.',[['skills','Certifications']],'LTIMindtree, Sumago Infotech and SnT','ServiceNow, Active Directory, Group Policy, Windows, macOS, Linux']};
+$('picks').innerHTML=Object.keys(F).map(k=>`<button data-k="${k}">${k}</button>`).join('');
+const pick=k=>{const[s,p,w,t]=F[k];document.querySelectorAll('#picks button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+$('match').innerHTML=`<p class="say">${s}</p><dl><dt>Look at</dt><dd>${p.map(([i,n])=>`<a href="#${i}">${n}</a>`).join(', ')}</dd><dt>Where I did it</dt><dd>${w}</dd><dt>Tools and methods</dt><dd>${t}</dd></dl>`};
+$('picks').onclick=e=>{const b=e.target.closest('button');b&&pick(b.dataset.k)};pick('Space');
+$('skillrows').innerHTML=[['Programming','Python, C++, JavaScript, SQL, Bash, MATLAB and Simulink'],['Data and AI','pandas, NumPy, SciPy, scikit-learn, Snakemake, Power BI'],['Space','Orbit prediction, link budgets, attitude control, satellite communications'],['Robotics','ROS 2, sensor fusion, motion planning, control'],['Software','REST APIs, FastAPI, Node.js, PostgreSQL, automated testing'],['Cloud','AWS, Azure, Docker, Kubernetes, Terraform, Ansible, Linux'],['Monitoring','Prometheus, Grafana, ELK Stack, OpenTelemetry, Splunk'],['Security','Detection rules, identity and access management, network security'],['IT and business','ServiceNow, Jira, Confluence, Power Automate, Active Directory']].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+// Bars: [label, value, text, win]
+const bars=(id,rows,max)=>{const h=$(id);if(h.children.length!==rows.length)h.innerHTML=rows.map(()=>'<div><span></span><b><i></i></b><span></span></div>').join('');rows.forEach(([l,v,t,w],n)=>{const d=h.children[n];d.className=w?'win':'';d.children[0].textContent=l;d.children[2].textContent=t;d.querySelector('i').style.width=v/max*100+'%'})};
+const press=(box,fn)=>$(box).onclick=e=>{const b=e.target.closest('button');if(!b)return;$(box).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(+b.dataset.v)};
+// Link budget, from docs/example/report.md
+const L=[['99%',.76,8.6],['99.5%',.95,8.12],['99.7%',1.14,7.65],['99.9%',1.8,6.25],['99.95%',2.43,5.09],['99.97%',3.04,4.09],['99.99%',4.79,1.57]];
+const link=()=>{const[a,l,m]=L[$('avail').value],h=8766*(1-parseFloat(a)/100);$('av').textContent=a;$('margin').textContent=m.toFixed(1)+' dB';bars('linkbars',[['Weather loss',l,l.toFixed(1)+' dB'],['Spare signal',m,m.toFixed(1)+' dB',1]],9);$('out-h').textContent='That allows about '+(h<1.5?'1 hour':Math.round(h)+' hours')+' without signal in a year.'};
+$('avail').oninput=link;link();
+// Safety shield
+const sh=()=>{const on=$('shield').getAttribute('aria-pressed')==='true',er=$('errs').getAttribute('aria-pressed')==='true',[c,s]=on?(er?[0,78]:[0,80]):(er?[65,30]:[38,58]);$('shield').textContent=on?'Shield on':'Shield off';$('crash').textContent=c+'%';bars('shieldbars',[['Crashes',c,c+'%'],['Task done',s,s+'%',1]],100)};
+for(const i of['shield','errs'])$(i).onclick=()=>{$(i).setAttribute('aria-pressed',$(i).getAttribute('aria-pressed')!=='true');sh()};sh();
+const S={8:[7.4,2.3,1.2,.8],15:[6.6,3.2,1.6,1.2]},steer=v=>bars('steerbars',['Stanley','Pure Pursuit','LQR','MPC'].map((n,i)=>[n,S[v][i],S[v][i].toFixed(1)+' cm',i===3]),7.6);press('speeds',steer);steer(8);
+const M=[[[.142,.110,.102],' m','Radar also measures speed directly, so adding it cuts the error by 23%.',.15],[[463,218,220],'','Radar cuts missed objects by more than half. The camera adds what kind of object it is.',480],[[453,272,265],'','How often the tracker confused one object with another.',480]],fuse=i=>{const[v,u,n,x]=M[i],b=Math.min(...v);bars('fusebars',['LiDAR','+ radar','+ camera'].map((l,k)=>[l,v[k],(i?v[k]:v[k].toFixed(3))+u,v[k]===b]),x);$('fusenote').textContent=n};press('metrics',fuse);fuse(0);
+// Card detector: brand prefix, length and check digit
+const brand=d=>/^4(\d{12}|\d{15}|\d{18})$/.test(d)?'Visa':/^(5[1-5]\d{14}|2(22[1-9]|2[3-9]\d|[3-6]\d\d|7[01]\d|720)\d{12})$/.test(d)?'Mastercard':/^3[47]\d{13}$/.test(d)?'American Express':'';
+const luhn=d=>[...d].reverse().reduce((s,c,i)=>{let n=+c;if(i%2&&(n*=2)>9)n-=9;return s+n},0)%10===0;
+const scan=()=>{let hit='',near=0;const o=$('logline').value.replace(/(?<!\d)\d(?:[ -]?\d){12,18}(?!\d)/g,m=>{const d=m.replace(/\D/g,''),b=brand(d);if(b&&luhn(d)){hit=b;return d.slice(0,6)+'*'.repeat(d.length-10)+d.slice(-4)}near=1;return m});$('out').textContent=o||' ';$('verdict').textContent=hit?`${hit} number found and masked`:near?'Long number, but not a card':'Nothing to hide here';$('verdict').style.color=hit?'var(--hot)':''};
+const X=[['Card number','10:14:03 INFO payment ok card=4111 1111 1111 1111 amount=12.50'],['Order number','10:15:22 INFO order=4111111111111112 shipped'],['No number','10:16:40 WARN retry payment gateway timeout']];
+$('lines').innerHTML=X.map((x,i)=>`<button data-i="${i}">${x[0]}</button>`).join('');$('lines').onclick=e=>{const b=e.target.closest('button');if(b){$('logline').value=X[b.dataset.i][1];$('logline').dispatchEvent(new Event('input',{bubbles:true}))}};$('logline').oninput=scan;scan();
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="parts.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),stage=$('stage'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let th=0,w=0,sum=0,wheel=0,ex=0,want=0,grab=null,last=0,run=false,seen=true,draw=()=>{};
+const wrap=a=>((a+180)%360+360)%360-180,show=()=>{$('hdg').textContent=(Math.round(th)%360+360)%360+'°';$('tgt').textContent=$('heading').value+'°'};
+// Same idea as the real controller: error the short way round, output limited to -1..1
+const step=dt=>{const e=wrap($('heading').value-th);if(!grab){const u=Math.max(-1,Math.min(1,.04*e-.004*w));w+=(120*u-2.5*w)*dt;th+=w*dt}wheel-=8*w*dt;ex+=(want-ex)*Math.min(1,dt*5);return grab||Math.abs(e)>.15||Math.abs(w)>.2||Math.abs(want-ex)>.002};
+const loop=t=>{const dt=Math.min(.04,(t-last)/1000||.016);last=t;let go=true;for(let i=0;i<2;i++)go=step(dt/2);draw();show();run=go&&seen;if(run)requestAnimationFrame(loop)};
+const wake=()=>{if(calm&&!grab){th=+$('heading').value;w=0;ex=want;draw();show();return}if(!run){run=true;last=performance.now();requestAnimationFrame(loop)}};
+$('heading').addEventListener('input',wake);
+$('open').onclick=()=>{want=want?0:1;$('open').setAttribute('aria-pressed',!!want);$('open').textContent=want?'Close it':'Open it up';wake()};
+$('push').onclick=()=>{w+=260;wake()};
+stage.onpointerdown=e=>{grab={x:e.clientX,t:e.timeStamp};stage.setPointerCapture(e.pointerId);wake()};
+stage.onpointermove=e=>{if(!grab)return;const d=(e.clientX-grab.x)*-.6,s=Math.max(8,e.timeStamp-grab.t)/1000;th+=d;w=Math.max(-300,Math.min(300,d/s));grab={x:e.clientX,t:e.timeStamp}};
+stage.onpointerup=stage.onpointercancel=()=>{grab=null;wake()};
+const io=new IntersectionObserver(([e])=>{seen=e.isIntersecting;if(seen)wake()});io.observe(stage);
+try{
+const T=THREE,R=new T.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(2,devicePixelRatio));R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
+const sc=new T.Scene(),cam=new T.PerspectiveCamera(27,1,10,2000);
+const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer,mesh=(n,o)=>{const[v,f]=PARTS[n],g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(Float32Array.from(new Int16Array(bytes(v)),x=>x/100),3));g.setIndex(new T.BufferAttribute(new Uint16Array(bytes(f)),1));const m=new T.Mesh(g.toNonIndexed(),new T.MeshStandardMaterial({roughness:.6,flatShading:true,...o}));m.geometry.computeVertexNormals();m.castShadow=!o.transparent;m.receiveShadow=true;return m};
+const body=new T.Group(),P={frame:mesh('frame',{color:0xffffff}),shelf:mesh('shelf',{color:0xe9eef2}),partition:mesh('partition',{color:0xf7fafc}),lid:mesh('lid',{color:0xffffff,transparent:true,opacity:.14,depthWrite:false}),flywheel:mesh('flywheel',{color:0xd4232e,roughness:.4})};
+const box=(x,y,z,c,px,py,pz,par)=>{const m=new T.Mesh(new T.BoxGeometry(x,y,z),new T.MeshStandardMaterial({color:c,roughness:.7}));m.position.set(px,py,pz);m.castShadow=true;par.add(m);return m};
+// Simple stand-ins for the electronics
+const pi=new T.Group();box(80,2,54,0x1f7f5c,0,0,0,pi);box(14,3,14,0xb9c2c8,-8,2.5,-2,pi);box(16,13,17,0xb9c2c8,30,7,-15,pi);box(16,13,17,0xb9c2c8,30,7,6,pi);box(50,7,5,0x1b2126,-8,4,-23,pi);pi.position.y=-47;
+const drv=new T.Group();box(46,2,46,0x20262b,0,0,0,drv);box(30,14,12,0x343c43,0,8,14,drv);box(20,9,8,0x3aa655,0,5,-17,drv);drv.position.set(-12,-14.5,0);
+body.add(...Object.values(P),pi,drv);
+[[-41,-41],[41,-41],[-41,41],[41,41]].forEach(([x,z])=>{const m=new T.Mesh(new T.CylinderGeometry(1.5,1.5,86,10),new T.MeshStandardMaterial({color:0x8a949c,metalness:.6,roughness:.4}));m.position.set(x,-10,z);body.add(m)});
+const nose=new T.Mesh(new T.ConeGeometry(7,20,3),new T.MeshStandardMaterial({color:0x0a1d2b}));nose.rotation.x=Math.PI/2;nose.scale.set(1,1,.25);nose.position.set(0,-64,76);body.add(nose);sc.add(body);
+// Compass ring
+const c=document.createElement('canvas');c.width=c.height=1024;const x=c.getContext('2d');x.translate(512,512);x.fillStyle='#ffffffd9';x.beginPath();x.arc(0,0,508,0,2*Math.PI);x.closePath();x.moveTo(372,0);x.arc(0,0,372,0,2*Math.PI);x.closePath();x.fill('evenodd');x.fillStyle='#0a1d2b';x.textAlign='center';x.textBaseline='middle';x.font='700 44px Archivo,Arial';for(let a=0;a<360;a+=10){x.save();x.rotate(a*Math.PI/180);x.fillRect(-2,a%30?486:474,4,a%30?18:30);if(!(a%30))x.fillText(a,0,430);x.restore()}
+const tx=new T.CanvasTexture(c);tx.anisotropy=8;tx.colorSpace=T.SRGBColorSpace;const ring=new T.Mesh(new T.PlaneGeometry(262,262),new T.MeshBasicMaterial({map:tx,transparent:true}));ring.rotation.x=-Math.PI/2;ring.position.y=-68;sc.add(ring);
+const mark=new T.Group(),tip=new T.Mesh(new T.ConeGeometry(9,22,3),new T.MeshBasicMaterial({color:0xc8202b}));tip.rotation.x=-Math.PI/2;tip.scale.z=.2;tip.position.set(0,-66,139);mark.add(tip);sc.add(mark);
+const fl=new T.Mesh(new T.PlaneGeometry(500,500),new T.ShadowMaterial({opacity:.22}));fl.rotation.x=-Math.PI/2;fl.position.y=-67.5;fl.receiveShadow=true;sc.add(fl);
+sc.add(new T.HemisphereLight(0xffffff,0x5fa9d0,1.5));const sun=new T.DirectionalLight(0xfff4e6,2.6);sun.position.set(-150,260,170);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-170,right:170,top:170,bottom:-170,near:50,far:600});sun.shadow.bias=-.001;sun.shadow.normalBias=.6;sc.add(sun);
+draw=()=>{const r=Math.PI/180;body.rotation.y=-th*r;mark.rotation.y=-$('heading').value*r;P.flywheel.rotation.y=-wheel*r;P.flywheel.position.y=ex*48;P.lid.position.y=ex*78;P.partition.position.y=ex*26;const d=610+ex*130;cam.position.set(0,.62*d,.82*d);cam.lookAt(0,ex*28-10,0);R.render(sc,cam)};
+const fit=()=>{const W=stage.clientWidth,H=stage.clientHeight;if(!W||!H)return;R.setSize(W,H,false);cam.aspect=W/H;cam.fov=cam.aspect<1.1?27*1.1/cam.aspect:27;cam.updateProjectionMatrix();draw()};
+$('wait').remove();stage.append(R.domElement);const ro=new ResizeObserver(fit);ro.observe(stage);fit();show();wake();
+}catch(e){$('wait').remove();const im=new Image;im.src='img/gizmo-parts.jpg';im.alt='Parts of the Gizmo CubeSat on a lab bench';im.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:8px';stage.append(im);show();$('open').disabled=true;console.warn(e)}
+}
+</script>
+</body>
+</html>
